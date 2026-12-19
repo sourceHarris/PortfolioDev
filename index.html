@@ -197,6 +197,22 @@ section>h2 small{display:block;margin-bottom:10px}
 .certs li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding-block:12px;border-bottom:1px solid var(--line);font-weight:600}
 .certs li:last-child{border-bottom:0}
 .certs span{font:400 13px var(--f-mono);color:var(--muted)}
+/* plain-English summary on each project */
+.why{display:block;font:500 14.5px/1.5 var(--f-body);color:var(--fg);background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:10px 14px}
+.why b{font-weight:700}
+.w98-body .why{background:#FFFFE1;color:#000;border:1px solid #000;border-radius:0;font:13px/1.5 Tahoma,'MS Sans Serif',Verdana,sans-serif}
+/* DOS terminal */
+.dos{display:grid;background:#000;color:#C0C0C0;font:14px/1.45 'Lucida Console','Courier New',var(--f-mono),monospace;min-height:228px;max-height:330px;overflow-y:auto;
+  box-shadow:inset 1px 1px #808080,inset -1px -1px #FFFFFF,inset 2px 2px #0A0A0A,inset -2px -2px #DFDFDF;padding:10px 12px;cursor:text;align-content:start}
+.dos pre{margin:0;white-space:pre-wrap;word-break:break-word;font:inherit}
+.dos .ln{display:flex;align-items:baseline;gap:0}
+.dos input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#FFF;font:inherit;padding:0;caret-color:#FFF}
+.dos .cur{display:inline-block;width:.6em;height:1.05em;background:#C0C0C0;transform:translateY(2px);margin-left:-.1em}
+.dos.typing .cur{opacity:0}
+.dos .ok{color:#55FF55}.dos .hi{color:#FFFF55}.dos .err{color:#FF5555}
+.dos-hint{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font:12px Tahoma,'MS Sans Serif',Verdana,sans-serif;color:#000}
+.dos-hint .kbd{border:0;cursor:pointer;color:#000;font:700 12px 'Lucida Console','Courier New',monospace;background:#FFF;padding:1px 6px;box-shadow:inset 1px 1px #808080,inset -1px -1px #DFDFDF}
+@media (prefers-reduced-motion:no-preference){.dos .cur{animation:blink 1.06s steps(1) infinite}@keyframes blink{50%{opacity:0}}}
 /* retro window card */
 .card.retro{grid-column:1/-1;padding:3px;border:0;border-radius:0;background:#C0C0C0;color:#000;gap:0;
   box-shadow:inset -1px -1px #0A0A0A,inset 1px 1px #FFFFFF,inset -2px -2px #808080,inset 2px 2px #DFDFDF;
@@ -213,7 +229,7 @@ section>h2 small{display:block;margin-bottom:10px}
 .w98-menu{display:flex;gap:2px;padding:2px 2px 3px;font-size:12px}
 .w98-menu span{padding:2px 6px}
 .w98-menu span::first-letter{text-decoration:underline}
-.w98-body{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;padding:16px;background:#C0C0C0}
+.w98-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:18px;padding:16px;background:#C0C0C0}
 .w98-body h3{font:700 1.35rem/1.15 var(--f-display);letter-spacing:-.01em;color:#000}
 .w98-body p{font-size:14px;line-height:1.55;color:#1A1A1A;max-width:56ch}
 .w98-kind{font:12px Tahoma,'MS Sans Serif',Verdana,sans-serif;color:#000080;font-weight:700}
@@ -240,7 +256,7 @@ section>h2 small{display:block;margin-bottom:10px}
   .w98-body{grid-template-columns:1fr;padding:12px}
   .w98-menu span:nth-child(n+4){display:none}
   .w98-status span:last-child{display:none}
-  .w98-well{min-height:0;padding:10px}
+  .dos{min-height:190px;font-size:13px}
   .w98-btn{flex:1}
 }
 .live small{font:400 12px var(--f-mono);color:var(--muted)}
@@ -454,6 +470,7 @@ footer a{color:inherit;text-decoration:none}footer a:hover{color:var(--accent)}
         <article class="card wide">
           <div class="top"><h3>Hidayah / ZikarAI<span class="tag">Featured</span></h3><span class="kind">Final Year Project · 2026</span></div>
           <span class="label">AI chatbot and RAG backend</span>
+          <span class="why"><b>In short:</b> ask a question and get an answer built only from real Quran and Hadith text, with the sources shown, instead of an AI making things up.</span>
           <ul class="pts">
             <li>Developed the Python and FastAPI backend behind an AI question-answering chatbot for an Islamic mobile application.</li>
             <li>Implemented a retrieval-augmented generation pipeline with pretrained all-MiniLM-L6-v2 embeddings and FAISS similarity search across about 18,265 indexed Quran and Hadith text records.</li>
@@ -469,17 +486,23 @@ footer a{color:inherit;text-decoration:none}footer a:hover{color:var(--accent)}
             <div style="display:grid;gap:10px;align-content:start">
               <span class="w98-kind">Creative project · React</span>
               <h3 id="w98-h">Windows 98 Portfolio</h3>
+              <span class="why"><b>In short:</b> my whole portfolio as a working Windows 98 desktop you can actually use. Start it from the DOS prompt in this window, the way people did in 1998.</span>
               <p>My portfolio rebuilt as a working Windows 98 desktop in React. It boots from a startup screen into a desktop with draggable windows, a Start menu, a taskbar with a live clock, and desktop apps including an MS-DOS prompt that runs its own commands. Clippy is there too.</p>
+              <a class="w98-btn" href="https://huzaifaharis.netlify.app/" target="_blank" rel="noopener" style="justify-self:start">Open live site</a>
               <ul class="w98-tags"><li>React</li><li>Front-end</li><li>UI design</li><li>Interaction design</li></ul>
             </div>
             <div class="w98-side">
-              <div class="w98-well" aria-hidden="true">
-                <span class="w98-ico"><i></i>My Computer</span>
-                <span class="w98-ico"><i></i>My Projects</span>
-                <span class="w98-ico"><i></i>MS-DOS</span>
+              <div class="dos" id="dos" role="group" aria-label="MS-DOS prompt. Type win and press Enter to open the Windows 98 portfolio.">
+                <pre id="dos-out">Microsoft(R) Windows 98
+   (C)Copyright Microsoft Corp 1981-1998.
+
+Type <span class="hi">WIN</span> and press Enter to start Windows 98.
+</pre>
+                <form class="ln" id="dos-form" autocomplete="off"><label for="dos-in" style="position:absolute;left:-9999px">Command</label><span>C:\HARRIS&gt;</span><input id="dos-in" spellcheck="false" autocapitalize="none" enterkeyhint="go"></form>
               </div>
-              <div class="w98-btns">
-                <a class="w98-btn def" href="https://huzaifaharis.netlify.app/" target="_blank" rel="noopener">Open live site</a>
+              <div class="dos-hint">Try <button type="button" class="kbd" data-cmd="win">win</button> <button type="button" class="kbd" data-cmd="help">help</button> <button type="button" class="kbd" data-cmd="dir">dir</button>
+                <span style="flex:1"></span>
+                <button class="w98-btn def" type="button" id="dos-run">Run WIN</button>
               </div>
             </div>
           </div>
@@ -488,6 +511,7 @@ footer a{color:inherit;text-decoration:none}footer a:hover{color:var(--accent)}
         <article class="card">
           <div class="top"><h3>FindUstad</h3><span class="kind">Collaborative project</span></div>
           <span class="label">Service marketplace · AI and data</span>
+          <span class="why"><b>In short:</b> an app for finding local skilled workers. My part checks whether a customer is inside a worker's service area and helps sort requests written in English, Urdu or Roman Urdu.</span>
           <ul class="pts">
             <li>Built the AI and location-verification parts of a service marketplace app made with a teammate in React Native, Expo and Supabase.</li>
             <li>Implemented point-in-polygon logic that checks whether a user's coordinates fall inside an active service coverage zone.</li>
@@ -499,6 +523,7 @@ footer a{color:inherit;text-decoration:none}footer a:hover{color:var(--accent)}
         <article class="card">
           <div class="top"><h3>ML and model evaluation</h3><span class="kind">DeepLearning.AI</span></div>
           <span class="label">Practical exercises</span>
+          <span class="why"><b>In short:</b> hands-on work on the core of machine learning: cleaning data, training models, and checking they still work on data they have never seen.</span>
           <ul class="pts">
             <li>Loaded, cleaned, explored and visualised structured datasets to prepare features and set evaluation baselines.</li>
             <li>Built and compared supervised regression and polynomial regression models (degrees 1 through 10) in Scikit-learn across training, validation and test splits, using bias-variance analysis to diagnose overfitting and underfitting.</li>
@@ -747,6 +772,40 @@ document.querySelectorAll('.copy').forEach(function(b){
   update();
 })();
 
+
+/* DOS prompt in the Windows 98 card */
+(function(){
+  var URL='https://huzaifaharis.netlify.app/';
+  var box=document.getElementById('dos'),out=document.getElementById('dos-out'),form=document.getElementById('dos-form'),inp=document.getElementById('dos-in');
+  if(!box)return;
+  function esc(t){return t.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+  function print(html){out.innerHTML+=html+'\n';box.scrollTop=box.scrollHeight}
+  function launch(){
+    print('<span class="ok">Starting Windows 98...</span>');
+    var w=window.open(URL,'_blank');if(w){try{w.opener=null}catch(e){}}
+    if(!w){print('Opening in this tab...');setTimeout(function(){location.href=URL},700)}
+    else print('Windows 98 opened in a new tab.');
+  }
+  var cmds={
+    help:function(){print('WIN      Start the Windows 98 portfolio\nDIR      List files\nVER      Show version\nCLS      Clear the screen\nHELP     This list')},
+    dir:function(){print(' Volume in drive C is HARRIS\n Directory of C:\\HARRIS\n\nWIN      COM   Windows 98 portfolio\nHIDAYAH  EXE   RAG chatbot\nFINDUST  EXE   Service zone check\n        3 file(s)')},
+    ver:function(){print('Windows 98 portfolio [built 2026 by Huzaifa Haris]')},
+    cls:function(){out.innerHTML=''},
+    win:launch
+  };
+  cmds.start=cmds.win;cmds['win.com']=cmds.win;cmds.exit=function(){print('Type WIN to start Windows 98.')};
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var raw=inp.value.trim(),c=raw.toLowerCase().split(/\s+/)[0];inp.value='';
+    print('C:\\HARRIS&gt;'+esc(raw));
+    if(!raw)return;
+    if(c==='start'&&!/98|win|portfolio/i.test(raw)){print('Try: START PORTFOLIO98  or just WIN');return}
+    (cmds[c]||function(){print('<span class="err">Bad command or file name</span>\nType HELP for a list of commands.')})();
+  });
+  box.addEventListener('click',function(e){if(e.target.tagName!=='A')inp.focus({preventScroll:true})});
+  document.querySelectorAll('.dos-hint .kbd').forEach(function(k){k.addEventListener('click',function(){inp.value=k.dataset.cmd;form.requestSubmit?form.requestSubmit():form.dispatchEvent(new Event('submit',{cancelable:true}))})});
+  document.getElementById('dos-run').addEventListener('click',function(){print('C:\\HARRIS&gt;win');launch()});
+})();
 </script>
 
 </body>
