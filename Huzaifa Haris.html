@@ -1,0 +1,609 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Huzaifa Haris</title>
+<meta name="claude:search" content="Personal portfolio of a software engineering graduate who builds Python and FastAPI backends and retrieval-augmented generation chatbots. Has two interactive demos: a retrieval pipeline stepper and a draggable map point that checks whether a location is inside a service zone. Sections for skills, projects, experience, education and contact. Looks like a developer portfolio with a teal accent and light and dark themes.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: sticky nav, split hero (name | at-a-glance), a two-tab demo lab (retrieval pipeline, coverage zone), label-left content sections, inverted contact block. */
+:root{
+  --bg:#EEF0F3;
+  --surface:#F9FAFB;
+  --fg:#12171C;
+  --muted:#56616B;
+  --line:#D0D6DC;
+  --accent:#0A7664;
+  --accent-ink:#FFFFFF;
+  --accent-soft:#D5EDE7;
+  --warm:#B65A00;
+  --warm-soft:#F6E2CC;
+  --f-display:'Space Grotesk','Helvetica Neue',Arial,sans-serif;
+  --f-body:'IBM Plex Sans','Helvetica Neue',Arial,sans-serif;
+  --f-mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0D1215;--surface:#141B1F;--fg:#E6EDF0;--muted:#97A5AD;--line:#26323A;
+  --accent:#4CCBB0;--accent-ink:#0D1215;--accent-soft:#16332E;--warm:#F0A15A;--warm-soft:#3A2A18;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0D1215;--surface:#141B1F;--fg:#E6EDF0;--muted:#97A5AD;--line:#26323A;
+  --accent:#4CCBB0;--accent-ink:#0D1215;--accent-soft:#16332E;--warm:#F0A15A;--warm-soft:#3A2A18;color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{
+  background:var(--bg);color:var(--fg);
+  font:400 16px/1.6 var(--f-body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.wrap{max-width:1080px;margin:0 auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:2px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.08}
+p{margin:0}
+.label{font:500 12px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+
+/* nav */
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center;justify-content:space-between;padding-block:14px;border-bottom:1px solid var(--line)}
+nav .mark{font:700 18px var(--f-display);text-decoration:none;letter-spacing:-.01em}
+nav .right{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px}
+nav ul{display:flex;flex-wrap:wrap;gap:2px 18px;list-style:none;margin:0;padding:0}
+nav ul a{font:500 13px var(--f-mono);text-decoration:none;color:var(--muted);padding:6px 0;border-bottom:2px solid transparent}
+nav ul a:hover,nav ul a.on{color:var(--fg);border-bottom-color:var(--accent)}
+.theme{font:500 12px var(--f-mono);border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:6px 10px;border-radius:999px;cursor:pointer}
+.theme:hover{border-color:var(--accent)}
+
+/* hero */
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:48px;align-items:end;padding-block:72px 56px}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:40px 40px;opacity:.55;-webkit-mask-image:linear-gradient(to bottom,#000 0,transparent 80%);mask-image:linear-gradient(to bottom,#000 0,transparent 80%)}
+.hero h1{font-size:clamp(3.2rem,9.5vw,7rem);font-weight:700;letter-spacing:-.04em;line-height:.92;margin-block:20px 24px}
+.hero h1 span{color:var(--accent)}
+.hero .role{font:500 1.15rem/1.5 var(--f-body);color:var(--muted);max-width:34ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 15px var(--f-body);padding:13px 22px;border-radius:6px;text-decoration:none;border:1.5px solid var(--fg);cursor:pointer;background:transparent;color:var(--fg)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:hover{transform:translateY(-1px)}
+
+.glance{margin:0;display:grid;background:var(--surface);border:1.5px solid var(--fg);border-radius:10px}
+.glance div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);align-items:baseline}
+.glance div:last-child{border-bottom:0}
+.glance dt{font:500 11px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.glance dd{margin:0;font-weight:500;font-size:15px}
+.glance dd b{font-family:var(--f-mono);font-weight:500;color:var(--accent)}
+
+/* demo lab */
+.demo{margin:0;padding-block:8px 64px}
+.demo-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;margin-bottom:20px}
+.demo-head p{font-size:15px;color:var(--muted);max-width:56ch}
+.lab{border:1.5px solid var(--fg);border-radius:12px;background:var(--surface);overflow:hidden}
+.tabs{display:flex;flex-wrap:wrap;border-bottom:1.5px solid var(--fg)}
+.tabs button{flex:1 1 220px;font:500 13px var(--f-mono);letter-spacing:.04em;text-align:left;padding:14px 20px;background:var(--bg);color:var(--muted);border:0;border-right:1px solid var(--line);cursor:pointer}
+.tabs button:last-child{border-right:0}
+.tabs button[aria-selected="true"]{background:var(--surface);color:var(--fg);box-shadow:inset 0 -3px 0 var(--accent)}
+.panel{padding:22px;display:grid;gap:20px}
+.panel[hidden]{display:none}
+.panel .blurb{font-size:15px;color:var(--muted);max-width:68ch}
+
+/* retrieval demo */
+.qrow{display:flex;flex-wrap:wrap;gap:10px}
+.qrow input{flex:1 1 260px;min-width:0;font:400 15px var(--f-body);padding:11px 14px;border:1.5px solid var(--fg);border-radius:6px;background:var(--bg);color:var(--fg)}
+.qrow .btn{padding:11px 20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.chips li{font:500 13px var(--f-mono);padding:8px 13px;border:1px solid var(--line);border-radius:4px;background:var(--surface)}
+.chips.core li{border-color:var(--fg);font-size:14px;padding:10px 15px}
+.chips.core li:nth-child(-n+3){background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+.presets button{font:500 12px var(--f-mono);border:1px solid var(--line);background:var(--bg);color:var(--fg);padding:7px 12px;border-radius:999px;cursor:pointer}
+.presets button:hover{border-color:var(--accent);color:var(--accent)}
+.pipe{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.stage{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:14px;display:grid;gap:10px;align-content:start;min-width:0;transition:opacity .25s,border-color .25s}
+.stage h3{font:500 12px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.stage h3 b{color:var(--accent);font-weight:500}
+.stage.pending{opacity:.35}
+.stage.active{border-color:var(--accent);opacity:1}
+.stage p{font-size:14px;line-height:1.45;overflow-wrap:anywhere}
+.stage .meta{font:400 12px var(--f-mono);color:var(--muted)}
+.vec{display:flex;align-items:center;gap:2px;height:64px}
+.vec i{flex:1;min-width:0;border-radius:1px;background:var(--accent);opacity:.85}
+.vec i.n{background:var(--warm)}
+.hits{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.hits li{display:grid;gap:4px;font:400 12px var(--f-mono)}
+.hits .bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.hits .bar i{display:block;height:100%;background:var(--accent)}
+.hits .top{display:flex;justify-content:space-between;gap:8px}
+.note{font:400 12px/1.5 var(--f-mono);color:var(--muted)}
+
+/* geo demo */
+.geo{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
+.map{background:var(--bg);border:1px solid var(--line);border-radius:8px;overflow:hidden;touch-action:none}
+.map svg{display:block;width:100%;height:auto}
+.map .grid line{stroke:var(--line);stroke-width:1}
+.map .zone{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2.5;stroke-linejoin:round;transition:fill .2s}
+.map.out .zone{fill:var(--warm-soft);stroke:var(--warm)}
+.map .ray{stroke:var(--muted);stroke-width:1.5;stroke-dasharray:5 5}
+.map .x{fill:var(--fg)}
+.map .pin{fill:var(--accent);stroke:var(--surface);stroke-width:3;cursor:grab}
+.map.out .pin{fill:var(--warm)}
+.map .pin:active{cursor:grabbing}
+.map text{font:500 11px var(--f-mono);fill:var(--muted)}
+.read{display:grid;gap:14px}
+.verdict{font:700 clamp(1.6rem,4vw,2.2rem)/1.05 var(--f-display);letter-spacing:-.02em;color:var(--accent)}
+.verdict.out{color:var(--warm)}
+.kv{display:grid;gap:0;margin:0;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.kv div{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line);font:400 13px var(--f-mono)}
+.kv div:last-child{border-bottom:0}
+.kv dt{color:var(--muted)}.kv dd{margin:0;font-variant-numeric:tabular-nums;text-align:right}
+.code{font:400 12.5px/1.55 var(--f-mono);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:12px 14px;overflow-x:auto;white-space:pre;margin:0}
+.code .k{color:var(--accent)}.code .c{color:var(--muted)}
+
+/* sections */
+section{padding-block:56px;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:24px 48px}
+section>h2{font-size:1.6rem;font-weight:700;letter-spacing:-.02em;position:sticky;top:84px;align-self:start}
+section>h2 small{display:block;margin-bottom:10px}
+.body{min-width:0;display:grid;gap:32px}
+.summary{font:500 clamp(1.25rem,2.4vw,1.7rem)/1.4 var(--f-display);letter-spacing:-.01em;max-width:30em;text-wrap:pretty}
+.body p:not(.summary){max-width:62ch;color:var(--muted)}
+.group{display:grid;gap:12px}
+
+/* projects */
+.projects{display:grid;gap:20px}
+.project{background:var(--surface);border:1.5px solid var(--fg);border-radius:10px;padding:26px;display:grid;gap:14px;min-width:0}
+.project.lead{border-width:2px}
+.project header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 16px}
+.project h3{font-size:1.5rem;font-weight:700;letter-spacing:-.015em}
+.project .when{font:500 13px var(--f-mono);color:var(--accent)}
+.project ul.pts{margin:0;padding-left:1.1em;display:grid;gap:8px;max-width:64ch}
+.project li::marker,.entry li::marker{color:var(--accent)}
+.stack{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:4px 0 0;padding:0}
+.stack li{font:500 12px var(--f-mono);padding:4px 9px;border-radius:3px;background:var(--accent-soft);color:var(--fg)}
+
+/* timeline */
+.entry{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;padding:0 0 4px 32px;border-left:2px solid var(--line);margin-left:6px}
+.entry::before{content:"";position:absolute;left:-8px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.entry h3{font-size:1.4rem;font-weight:700;letter-spacing:-.01em}
+.entry .when{font:500 13px var(--f-mono);color:var(--accent);white-space:nowrap;padding-top:6px}
+.entry .org{grid-column:1/-1;color:var(--muted);font-weight:500}
+.entry ul{grid-column:1/-1;margin:12px 0 0;padding-left:1.1em;display:grid;gap:8px;max-width:62ch}
+
+/* education */
+.edu{display:grid}
+.edu div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 24px;padding-block:18px;border-bottom:1px solid var(--line)}
+.edu div:first-child{padding-top:0}
+.edu div:last-child{border-bottom:0}
+.edu b{font:700 1.15rem var(--f-display)}
+.edu span{color:var(--muted)}
+.edu time{font:500 13px var(--f-mono);color:var(--muted);grid-row:1;grid-column:2;padding-top:4px}
+.certs{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.certs li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding-block:12px;border-bottom:1px solid var(--line);font-weight:500}
+.certs li:last-child{border-bottom:0}
+.certs span{font:400 13px var(--f-mono);color:var(--muted)}
+
+/* contact */
+.contact{background:var(--fg);color:var(--bg);border-radius:12px;padding:40px;display:grid;gap:18px;align-content:start}
+.contact .label{color:var(--bg);opacity:.65}
+.contact .big{font:700 clamp(1.8rem,4.6vw,3rem)/1.05 var(--f-display);letter-spacing:-.03em;max-width:16em}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.row .val{font:400 15px var(--f-mono);user-select:all;overflow-wrap:anywhere}
+.row .label{min-width:72px}
+.contact .btn{background:var(--bg);color:var(--fg);border-color:var(--bg)}
+.copy{font:500 12px var(--f-mono);border:1px solid currentColor;background:transparent;color:inherit;padding:6px 10px;border-radius:4px;cursor:pointer;opacity:.85}
+.copy:hover{opacity:1}
+
+footer{padding-block:32px 40px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font:400 13px var(--f-mono);color:var(--muted)}
+
+@media (max-width:900px){
+  .pipe{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .geo{grid-template-columns:1fr}
+}
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;gap:36px;padding-block:44px 32px;align-items:start}
+  section{grid-template-columns:1fr;padding-block:40px}
+  section>h2{position:static}
+  .entry{grid-template-columns:1fr;padding-left:24px}
+  .entry h3{order:1}.entry .when{padding-top:0;order:2}.entry .org{order:3}.entry ul{order:4}
+  .edu div{grid-template-columns:1fr}
+  .edu time{grid-row:auto;grid-column:auto;padding-top:0}
+  .project{padding:20px}
+  .contact{padding:24px}
+  .glance div{grid-template-columns:92px minmax(0,1fr)}
+  .panel{padding:16px}
+}
+@media (max-width:520px){
+  .pipe{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:no-preference){
+  .btn{transition:transform .15s}
+}
+@media (prefers-reduced-motion:reduce){
+  .stage{transition:none}
+}
+</style>
+
+<div class="wrap">
+  <nav aria-label="Main">
+    <a class="mark" href="#top">Huzaifa Haris</a>
+    <div class="right">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="theme" id="theme" type="button" aria-label="Switch light and dark theme">Theme</button>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div>
+      <span class="label">Python · Backend · Applied AI</span>
+      <h1>Huzaifa<br><span>Haris</span></h1>
+      <p class="role">Software Engineering graduate building FastAPI backends and retrieval-augmented chatbots that answer from real source text.</p>
+      <div class="cta">
+        <a class="btn primary" href="#projects">See projects</a>
+        <a class="btn" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <dl class="glance">
+      <div><dt>Based in</dt><dd>Kohat, Pakistan (open to relocation)</dd></div>
+      <div><dt>Degree</dt><dd>BS Software Engineering, KUST, 2026</dd></div>
+      <div><dt>Focus</dt><dd>Python, FastAPI, RAG, scikit-learn</dd></div>
+      <div><dt>Indexed</dt><dd><b>~18,265</b> text records in FAISS</dd></div>
+      <div><dt>Freelance</dt><dd>4+ years of international client delivery</dd></div>
+    </dl>
+  </header>
+
+  <figure class="demo" aria-label="Interactive demos">
+    <div class="demo-head">
+      <span class="label">Try it · two things I built</span>
+      <p>Run a query through a retrieval pipeline like the one behind Hidayah, or drag a point across a service zone like the check in FindUstad.</p>
+    </div>
+    <div class="lab">
+      <div class="tabs" role="tablist" aria-label="Demos">
+        <button type="button" role="tab" id="tab-rag" aria-selected="true" aria-controls="panel-rag">Retrieval pipeline</button>
+        <button type="button" role="tab" id="tab-geo" aria-selected="false" aria-controls="panel-geo" tabindex="-1">Coverage zone check</button>
+      </div>
+
+      <div class="panel" id="panel-rag" role="tabpanel" aria-labelledby="tab-rag">
+        <p class="blurb">A question becomes a vector, FAISS finds the closest stored records, and the language model answers only from those passages. Scores and record numbers here are illustrative, generated from your query.</p>
+        <form class="qrow" id="qform">
+          <label class="label" for="q" style="flex-basis:100%">Your question</label>
+          <input id="q" type="text" value="What does patience mean?" autocomplete="off">
+          <button class="btn primary" type="submit">Run pipeline</button>
+        </form>
+        <div class="presets" id="qpresets">
+          <button type="button" data-q="What does patience mean?">What does patience mean?</button>
+          <button type="button" data-q="How should I treat my neighbours?">How should I treat my neighbours?</button>
+          <button type="button" data-q="What is said about honesty?">What is said about honesty?</button>
+        </div>
+        <div class="pipe" id="pipe">
+          <div class="stage" id="s1"><h3><b>1</b> Query</h3><p id="o1"></p><p class="meta">plain text in</p></div>
+          <div class="stage" id="s2"><h3><b>2</b> Embed</h3><div class="vec" id="vec" aria-hidden="true"></div><p class="meta">all-MiniLM-L6-v2 · 384 dimensions · showing 48</p></div>
+          <div class="stage" id="s3"><h3><b>3</b> Search</h3><ul class="hits" id="hits"></ul><p class="meta">FAISS · top 5 of 18,265</p></div>
+          <div class="stage" id="s4"><h3><b>4</b> Answer</h3><p id="o4"></p><p class="meta">LLM sees only the retrieved passages</p></div>
+        </div>
+      </div>
+
+      <div class="panel" id="panel-geo" role="tabpanel" aria-labelledby="tab-geo" hidden>
+        <p class="blurb">Drag the pin, or focus it and use the arrow keys. A ray runs right from the pin and counts how many zone edges it crosses. An odd count means the point is inside.</p>
+        <div class="geo">
+          <div class="map" id="map">
+            <svg id="svg" viewBox="0 0 600 360" role="img" aria-label="Service zone with a draggable pin">
+              <g class="grid" id="gridg"></g>
+              <polygon class="zone" id="zone" points="110,80 300,50 470,95 520,210 400,190 350,300 180,315 90,220"></polygon>
+              <text x="132" y="116" id="zlabel">ACTIVE ZONE</text>
+              <line class="ray" id="ray" x1="0" y1="0" x2="0" y2="0"></line>
+              <g id="xs"></g>
+              <circle class="pin" id="pin" cx="260" cy="170" r="10" tabindex="0" role="slider" aria-label="Location pin" aria-valuetext="Inside zone"></circle>
+            </svg>
+          </div>
+          <div class="read">
+            <div class="verdict" id="verdict">Inside the zone</div>
+            <dl class="kv">
+              <div><dt>Longitude</dt><dd id="lng"></dd></div>
+              <div><dt>Latitude</dt><dd id="lat"></dd></div>
+              <div><dt>Edges crossed</dt><dd id="cross"></dd></div>
+              <div><dt>Parity</dt><dd id="par"></dd></div>
+            </dl>
+            <div class="presets"><button type="button" id="goin">Move inside</button><button type="button" id="goout">Move outside</button></div>
+          </div>
+        </div>
+        <pre class="code"><span class="k">def</span> inside(p, poly):
+    hits = <span class="k">0</span>
+    <span class="k">for</span> a, b <span class="k">in</span> zip(poly, poly[<span class="k">1</span>:] + poly[:<span class="k">1</span>]):
+        <span class="k">if</span> (a.y &gt; p.y) != (b.y &gt; p.y):
+            x = a.x + (p.y - a.y) * (b.x - a.x) / (b.y - a.y)
+            hits += x &gt; p.x
+    <span class="k">return</span> hits % <span class="k">2</span> == <span class="k">1</span>   <span class="c"># odd crossings = inside</span></pre>
+        <p class="note">The zone shape and the coordinates around Kohat are illustrative.</p>
+      </div>
+    </div>
+  </figure>
+
+  <section id="about">
+    <h2><small class="label">About</small>Summary</h2>
+    <div class="body">
+      <p class="summary">Software Engineering graduate with hands-on experience in Python, FastAPI backend services, retrieval-augmented generation and machine learning fundamentals.</p>
+      <p>I built an end-to-end semantic search and LLM chatbot that indexes about 18,265 text records with Sentence Transformers and FAISS, and I contributed geospatial logic and multilingual datasets to a collaborative mobile app. Before and alongside my degree I spent over four years delivering work for international freelance clients, which taught me to manage requirements, deadlines and clear written updates.</p>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2><small class="label">Skills</small>Toolkit</h2>
+    <div class="body">
+      <div class="group">
+        <span class="label">AI, LLMs and machine learning</span>
+        <ul class="chips core">
+          <li>Python</li><li>RAG</li><li>FAISS</li><li>LLM Integration</li><li>Sentence Transformers</li><li>Text Embeddings</li>
+        </ul>
+        <ul class="chips"><li>Scikit-learn</li><li>Supervised Learning</li><li>Model Evaluation</li></ul>
+      </div>
+      <div class="group">
+        <span class="label">Backend and app development</span>
+        <ul class="chips"><li>FastAPI</li><li>REST APIs</li><li>React Native</li><li>Expo</li><li>Supabase (project exposure)</li><li>Backend-to-mobile integration</li></ul>
+      </div>
+      <div class="group">
+        <span class="label">Languages and data</span>
+        <ul class="chips"><li>SQL</li><li>JavaScript</li><li>TypeScript</li><li>Pandas</li><li>NumPy</li><li>Data cleaning</li><li>Tableau</li><li>Microsoft Excel</li></ul>
+      </div>
+      <div class="group">
+        <span class="label">Tools and collaboration</span>
+        <ul class="chips"><li>Git</li><li>GitHub branching workflows</li><li>Microsoft Word</li><li>Microsoft PowerPoint</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2><small class="label">Projects</small>What I built</h2>
+    <div class="body">
+      <div class="projects">
+        <article class="project lead">
+          <header><h3>Hidayah / ZikarAI</h3><span class="when">Final Year Project · 2026</span></header>
+          <span class="label">AI chatbot and RAG backend</span>
+          <ul class="pts">
+            <li>Developed the Python and FastAPI backend behind an AI question-answering chatbot for an Islamic mobile application.</li>
+            <li>Implemented a retrieval-augmented generation pipeline with pretrained all-MiniLM-L6-v2 embeddings and FAISS similarity search across about 18,265 indexed Quran and Hadith text records.</li>
+            <li>Connected retrieved source passages to an LLM so answers stay grounded in verified text, and coordinated API integration with the mobile frontend.</li>
+          </ul>
+          <ul class="stack"><li>Python</li><li>FastAPI</li><li>Sentence Transformers</li><li>FAISS</li><li>LLM integration</li></ul>
+        </article>
+        <article class="project">
+          <header><h3>FindUstad</h3><span class="when">Collaborative project</span></header>
+          <span class="label">Local service marketplace · AI and data contributor</span>
+          <ul class="pts">
+            <li>Built the AI and location-verification parts of a service marketplace app made with a teammate in React Native, Expo and Supabase.</li>
+            <li>Implemented point-in-polygon logic that checks in code whether a user's coordinates fall inside an active service coverage zone.</li>
+            <li>Created a noisy multiclass service classification dataset across English, Urdu and Roman Urdu, and coordinated code integration through Git branching.</li>
+          </ul>
+          <ul class="stack"><li>Python</li><li>React Native</li><li>Expo</li><li>Supabase</li><li>Git and GitHub</li></ul>
+        </article>
+        <article class="project">
+          <header><h3>Machine learning and model evaluation</h3><span class="when">DeepLearning.AI coursework</span></header>
+          <span class="label">Practical exercises</span>
+          <ul class="pts">
+            <li>Loaded, cleaned, explored and visualised structured datasets to prepare features and set evaluation baselines.</li>
+            <li>Built and compared supervised regression and polynomial regression models (degrees 1 through 10) in Scikit-learn across training, validation and test splits, using bias-variance analysis to diagnose overfitting and underfitting.</li>
+          </ul>
+          <ul class="stack"><li>Python</li><li>Scikit-learn</li><li>Pandas</li><li>NumPy</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2><small class="label">Experience</small>Where I've worked</h2>
+    <div class="body">
+      <article class="entry">
+        <h3>Freelance Video Editor and Colorist</h3>
+        <span class="when">2021 – Present</span>
+        <p class="org">International clients via Fiverr · Remote</p>
+        <ul>
+          <li>Managed projects end to end, turning client briefs into concrete deliverables under strict deadlines.</li>
+          <li>Communicated technical constraints and progress clearly in written English, and folded structured feedback into each delivery to meet agreed quality standards.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="education">
+    <h2><small class="label">Education</small>Studies</h2>
+    <div class="body">
+      <div class="edu">
+        <div><b>BS Software Engineering</b><span>Kohat University of Science and Technology (KUST), Pakistan</span><time>2022 – 2026</time></div>
+      </div>
+      <div class="group">
+        <span class="label">Certifications</span>
+        <ul class="certs">
+          <li>Machine Learning <span>DeepLearning.AI · Andrew Ng</span></li>
+          <li>Natural Language Processing <span>DeepLearning.AI</span></li>
+          <li>Mathematics for Machine Learning <span>DeepLearning.AI</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2><small class="label">Contact</small>Say hello</h2>
+    <div class="body">
+      <div class="contact">
+        <span class="label">Open to</span>
+        <p class="big">Python, backend and applied AI roles.</p>
+        <div class="row">
+          <a class="btn" href="mailto:vfxharis@gmail.com">Email me</a>
+          <span class="val" id="mail">vfxharis@gmail.com</span>
+          <button class="copy" type="button" data-copy="mail">Copy</button>
+        </div>
+        <div class="row">
+          <span class="label">Phone</span>
+          <span class="val" id="tel">03173704569</span>
+          <button class="copy" type="button" data-copy="tel">Copy</button>
+        </div>
+        <div class="row"><span class="label">GitHub</span><a class="val" href="https://github.com/sourceHarris">github.com/sourceHarris</a></div>
+        <div class="row"><span class="label">LinkedIn</span><a class="val" href="https://linkedin.com/in/sourceharris">linkedin.com/in/sourceharris</a></div>
+        <div class="row"><span class="label">Location</span><span class="val">Kohat, Pakistan · open to relocation</span></div>
+      </div>
+    </div>
+  </section>
+
+  <footer><span>Huzaifa Haris</span><span>Python · FastAPI · RAG</span></footer>
+</div>
+
+<script>
+/* copy buttons */
+document.querySelectorAll('.copy').forEach(function(b){
+  b.addEventListener('click',function(){
+    var el=document.getElementById(b.dataset.copy);
+    function sel(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected';}
+    function ok(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1600)}
+    try{navigator.clipboard.writeText(el.textContent.trim()).then(ok,sel)}catch(e){sel()}
+  });
+});
+
+/* theme + nav highlight */
+(function(){
+  var root=document.documentElement,btn=document.getElementById('theme');
+  function isDark(){var t=root.getAttribute('data-theme');return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches}
+  function label(){btn.textContent=isDark()?'Light mode':'Dark mode'}
+  try{var s=localStorage.getItem('theme');if(s)root.setAttribute('data-theme',s)}catch(e){}
+  label();
+  btn.addEventListener('click',function(){
+    var n=isDark()?'light':'dark';root.setAttribute('data-theme',n);
+    try{localStorage.setItem('theme',n)}catch(e){}
+    label();
+  });
+  var links=document.querySelectorAll('nav ul a');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})}
+    })},{rootMargin:'-40% 0px -55% 0px'});
+    document.querySelectorAll('section[id]').forEach(function(s){io.observe(s)});
+  }
+})();
+
+/* tabs */
+(function(){
+  var tabs=[document.getElementById('tab-rag'),document.getElementById('tab-geo')];
+  var panels=[document.getElementById('panel-rag'),document.getElementById('panel-geo')];
+  function show(i){
+    tabs.forEach(function(t,j){t.setAttribute('aria-selected',String(i===j));t.tabIndex=i===j?0:-1;panels[j].hidden=i!==j});
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){show(i)});
+    t.addEventListener('keydown',function(e){
+      if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var n=(i+(e.key==='ArrowRight'?1:-1)+2)%2;show(n);tabs[n].focus()}
+    });
+  });
+})();
+
+/* retrieval pipeline demo */
+(function(){
+  var form=document.getElementById('qform'),input=document.getElementById('q');
+  var o1=document.getElementById('o1'),o4=document.getElementById('o4'),vec=document.getElementById('vec'),hits=document.getElementById('hits');
+  var stages=[1,2,3,4].map(function(n){return document.getElementById('s'+n)});
+  var timers=[];
+  function hash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+  function rng(seed){var a=seed;return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+  function fill(q){
+    var r=rng(hash(q.toLowerCase()));
+    o1.textContent='"'+q+'"';
+    vec.innerHTML='';
+    for(var i=0;i<48;i++){
+      var v=r()*2-1,e=document.createElement('i');
+      e.style.height=(Math.max(.08,Math.abs(v))*100)+'%';
+      if(v<0)e.className='n';
+      vec.appendChild(e);
+    }
+    var used={},items=[],score=.78+r()*.12;
+    while(items.length<5){
+      var id=1+Math.floor(r()*18265);
+      if(used[id])continue;used[id]=1;
+      items.push({id:id,s:score});
+      score-=.03+r()*.07;
+    }
+    hits.innerHTML='';
+    items.forEach(function(it){
+      var li=document.createElement('li');
+      li.innerHTML='<span class="top"><span>record #'+it.id.toLocaleString('en-US')+'</span><span>'+it.s.toFixed(2)+'</span></span><span class="bar"><i style="width:'+Math.round(it.s*100)+'%"></i></span>';
+      hits.appendChild(li);
+    });
+    o4.textContent='Answer drafted from the 5 retrieved passages, each cited by record number. If nothing relevant is found, the bot says so instead of guessing.';
+  }
+  function run(q){
+    timers.forEach(clearTimeout);timers=[];
+    fill(q);
+    var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduce){stages.forEach(function(s){s.className='stage'});return}
+    stages.forEach(function(s){s.className='stage pending'});
+    stages.forEach(function(s,i){
+      timers.push(setTimeout(function(){
+        if(i>0)stages[i-1].className='stage';
+        s.className='stage active';
+      },i*600));
+    });
+    timers.push(setTimeout(function(){stages[3].className='stage'},4*600));
+  }
+  form.addEventListener('submit',function(e){e.preventDefault();var q=input.value.trim();if(q)run(q)});
+  document.querySelectorAll('#qpresets button').forEach(function(b){
+    b.addEventListener('click',function(){input.value=b.dataset.q;run(b.dataset.q)});
+  });
+  fill(input.value);
+  stages.forEach(function(s){s.className='stage'});
+})();
+
+/* coverage zone demo */
+(function(){
+  var NS='http://www.w3.org/2000/svg';
+  var svg=document.getElementById('svg'),map=document.getElementById('map'),pin=document.getElementById('pin');
+  var zone=document.getElementById('zone'),ray=document.getElementById('ray'),xs=document.getElementById('xs'),gridg=document.getElementById('gridg');
+  var verdict=document.getElementById('verdict'),lng=document.getElementById('lng'),lat=document.getElementById('lat'),cross=document.getElementById('cross'),par=document.getElementById('par');
+  var poly=zone.getAttribute('points').split(' ').map(function(p){var a=p.split(',');return{x:+a[0],y:+a[1]}});
+  var W=600,H=360,px=260,py=170;
+  for(var x=60;x<W;x+=60){var l=document.createElementNS(NS,'line');l.setAttribute('x1',x);l.setAttribute('x2',x);l.setAttribute('y1',0);l.setAttribute('y2',H);gridg.appendChild(l)}
+  for(var y=60;y<H;y+=60){var m=document.createElementNS(NS,'line');m.setAttribute('x1',0);m.setAttribute('x2',W);m.setAttribute('y1',y);m.setAttribute('y2',y);gridg.appendChild(m)}
+  function update(){
+    var hitsX=[];
+    for(var i=0;i<poly.length;i++){
+      var a=poly[i],b=poly[(i+1)%poly.length];
+      if((a.y>py)!==(b.y>py)){
+        var xi=a.x+(py-a.y)*(b.x-a.x)/(b.y-a.y);
+        if(xi>px)hitsX.push(xi);
+      }
+    }
+    var inside=hitsX.length%2===1;
+    pin.setAttribute('cx',px);pin.setAttribute('cy',py);
+    ray.setAttribute('x1',px);ray.setAttribute('y1',py);ray.setAttribute('x2',W);ray.setAttribute('y2',py);
+    xs.innerHTML='';
+    hitsX.forEach(function(xi){var c=document.createElementNS(NS,'circle');c.setAttribute('cx',xi);c.setAttribute('cy',py);c.setAttribute('r',4.5);c.setAttribute('class','x');xs.appendChild(c)});
+    map.classList.toggle('out',!inside);
+    verdict.classList.toggle('out',!inside);
+    verdict.textContent=inside?'Inside the zone':'Outside the zone';
+    pin.setAttribute('aria-valuetext',inside?'Inside zone':'Outside zone');
+    lng.textContent=(71.400+px/W*0.08).toFixed(4)+'° E';
+    lat.textContent=(33.620-py/H*0.05).toFixed(4)+'° N';
+    cross.textContent=String(hitsX.length);
+    par.textContent=inside?'odd':'even';
+  }
+  function clamp(v,a,b){return Math.min(b,Math.max(a,v))}
+  function move(cx,cy){
+    var r=svg.getBoundingClientRect();
+    px=clamp((cx-r.left)/r.width*W,12,W-12);
+    py=clamp((cy-r.top)/r.height*H,12,H-12);
+    update();
+  }
+  pin.addEventListener('pointerdown',function(e){e.preventDefault();pin.setPointerCapture(e.pointerId);pin.focus()});
+  pin.addEventListener('pointermove',function(e){if(pin.hasPointerCapture(e.pointerId))move(e.clientX,e.clientY)});
+  svg.addEventListener('pointerdown',function(e){if(e.target!==pin){move(e.clientX,e.clientY);pin.setPointerCapture(e.pointerId)}});
+  pin.addEventListener('keydown',function(e){
+    var d={ArrowLeft:[-12,0],ArrowRight:[12,0],ArrowUp:[0,-12],ArrowDown:[0,12]}[e.key];
+    if(d){e.preventDefault();px=clamp(px+d[0],12,W-12);py=clamp(py+d[1],12,H-12);update()}
+  });
+  document.getElementById('goin').addEventListener('click',function(){px=300;py=170;update()});
+  document.getElementById('goout').addEventListener('click',function(){px=560;py=300;update()});
+  update();
+})();
+</script>
+
+</body></html>
