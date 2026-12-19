@@ -10,35 +10,40 @@
 <meta property="og:title" content="Huzaifa Haris · Python, FastAPI and Applied AI">
 <meta property="og:description" content="Software Engineering graduate building FastAPI backends and RAG chatbots. Open to backend and applied AI roles.">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#EEF0F3" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0D1215" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#EEF1F2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D1315" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A7664'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='28' fill='%23fff'%3EHH%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: sticky nav, split hero (name | at-a-glance), a two-tab demo lab (retrieval pipeline, coverage zone), label-left content sections, inverted contact block. */
 :root{
-  --bg:#EEF0F3;
-  --surface:#F9FAFB;
-  --fg:#12171C;
-  --muted:#56616B;
-  --line:#D0D6DC;
+  --bg:#EEF1F2;
+  --surface:#FAFBFB;
+  --fg:#111A1D;
+  --muted:#52626A;
+  --line:#D2DADD;
   --accent:#0A7664;
   --accent-ink:#FFFFFF;
   --accent-soft:#D5EDE7;
   --warm:#B65A00;
   --warm-soft:#F6E2CC;
-  --f-display:'Space Grotesk','Helvetica Neue',Arial,sans-serif;
-  --f-body:'IBM Plex Sans','Helvetica Neue',Arial,sans-serif;
-  --f-mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+  --ok:#0F7A55;
+  --ok-soft:#D6F0E5;
+  --err:#B42318;
+  --err-soft:#FBE1DE;
+  --f-display:'Sora','Helvetica Neue',Arial,sans-serif;
+  --f-body:'Manrope','Helvetica Neue',Arial,sans-serif;
+  --f-mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0D1215;--surface:#141B1F;--fg:#E6EDF0;--muted:#97A5AD;--line:#26323A;
-  --accent:#4CCBB0;--accent-ink:#0D1215;--accent-soft:#16332E;--warm:#F0A15A;--warm-soft:#3A2A18;color-scheme:dark}}
+  --bg:#0D1315;--surface:#141C1F;--fg:#E6EDF0;--muted:#97A6AD;--line:#26333A;
+  --accent:#4CCBB0;--accent-ink:#0D1315;--accent-soft:#16332E;--warm:#F0A15A;--warm-soft:#3A2A18;
+  --ok:#5BD3A2;--ok-soft:#14322A;--err:#FF8A7E;--err-soft:#3A1C1A;color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0D1215;--surface:#141B1F;--fg:#E6EDF0;--muted:#97A5AD;--line:#26323A;
-  --accent:#4CCBB0;--accent-ink:#0D1215;--accent-soft:#16332E;--warm:#F0A15A;--warm-soft:#3A2A18;color-scheme:dark}
+  --bg:#0D1315;--surface:#141C1F;--fg:#E6EDF0;--muted:#97A6AD;--line:#26333A;
+  --accent:#4CCBB0;--accent-ink:#0D1315;--accent-soft:#16332E;--warm:#F0A15A;--warm-soft:#3A2A18;
+  --ok:#5BD3A2;--ok-soft:#14322A;--err:#FF8A7E;--err-soft:#3A1C1A;color-scheme:dark}
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
@@ -49,10 +54,8 @@ body{
   padding-left:max(16px,env(safe-area-inset-left,0px));
   padding-right:max(16px,env(safe-area-inset-right,0px));
 }
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
 .wrap{max-width:1080px;margin:0 auto}
 a{color:inherit}
-img{max-width:100%}
 [hidden]{display:none!important}
 ::selection{background:var(--accent);color:var(--accent-ink)}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:2px}
@@ -61,7 +64,7 @@ p{margin:0}
 .label{font:500 12px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 
 /* nav */
-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center;justify-content:space-between;padding-block:14px;border-bottom:1px solid var(--line)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center;justify-content:space-between;padding-block:14px;border-bottom:1px solid var(--line)}
 nav .mark{font:700 18px var(--f-display);text-decoration:none;letter-spacing:-.01em}
 nav .right{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px}
 nav ul{display:flex;flex-wrap:wrap;gap:2px 18px;list-style:none;margin:0;padding:0}
@@ -72,29 +75,28 @@ nav ul a:hover,nav ul a.on{color:var(--fg);border-bottom-color:var(--accent)}
 
 /* hero */
 .hero{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:48px;align-items:end;padding-block:72px 56px}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:40px 40px;opacity:.55;-webkit-mask-image:linear-gradient(to bottom,#000 0,transparent 80%);mask-image:linear-gradient(to bottom,#000 0,transparent 80%)}
-.hero h1{font-size:clamp(3.2rem,9.5vw,7rem);font-weight:700;letter-spacing:-.04em;line-height:.92;margin-block:20px 24px}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(var(--line) 1.3px,transparent 1.3px);background-size:22px 22px;-webkit-mask-image:linear-gradient(to bottom,#000 0,transparent 85%);mask-image:linear-gradient(to bottom,#000 0,transparent 85%)}
+.kicker{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.status{display:inline-flex;align-items:center;gap:10px;font:500 12px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 14px 8px 12px}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.hero h1{font-size:clamp(3.2rem,9.5vw,7rem);font-weight:800;letter-spacing:-.045em;line-height:.92;margin-block:20px 24px}
 .hero h1 span{color:var(--accent)}
-.status{display:inline-flex;align-items:center;gap:10px;font:500 12px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 14px 8px 12px}
-.status i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 var(--accent)}
-.hero .kicker{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.hero .role{font:500 1.15rem/1.5 var(--f-body);color:var(--muted);max-width:36ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:700 15px var(--f-body);padding:13px 22px;border-radius:8px;text-decoration:none;border:1.5px solid var(--fg);cursor:pointer;background:transparent;color:var(--fg)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:hover{transform:translateY(-1px)}
+.btn.primary:hover{box-shadow:0 6px 18px -8px var(--accent)}
 .social{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px;font:500 13px var(--f-mono)}
 .social a{display:inline-flex;align-items:center;gap:8px;color:var(--muted);text-decoration:none;padding:6px 0}
 .social a:hover{color:var(--accent)}
 .social svg{width:18px;height:18px;fill:currentColor;flex:none}
-.hero .role{font:500 1.15rem/1.5 var(--f-body);color:var(--muted);max-width:34ch}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-.btn{display:inline-flex;align-items:center;gap:8px;font:600 15px var(--f-body);padding:13px 22px;border-radius:6px;text-decoration:none;border:1.5px solid var(--fg);cursor:pointer;background:transparent;color:var(--fg)}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.btn:hover{transform:translateY(-1px)}
-.btn.primary:hover{box-shadow:0 6px 18px -8px var(--accent)}
 
-.glance{margin:0;display:grid;background:var(--surface);border:1.5px solid var(--fg);border-radius:10px}
-.glance div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);align-items:baseline}
+.glance{margin:0;display:grid;background:var(--surface);border:1.5px solid var(--fg);border-radius:12px}
+.glance div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);align-items:baseline}
 .glance div:last-child{border-bottom:0}
 .glance dt{font:500 11px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.glance dd{margin:0;font-weight:500;font-size:15px}
-.glance dd b{font-family:var(--f-mono);font-weight:500;color:var(--accent)}
+.glance dd{margin:0;font-weight:600;font-size:15px}
 
 /* demo lab */
 .demo{margin:0;padding-block:8px 64px}
@@ -163,85 +165,88 @@ nav ul a:hover,nav ul a.on{color:var(--fg);border-bottom-color:var(--accent)}
 .code{font:400 12.5px/1.55 var(--f-mono);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:12px 14px;overflow-x:auto;white-space:pre;margin:0}
 .code .k{color:var(--accent)}.code .c{color:var(--muted)}
 
+
 /* sections */
 section{padding-block:56px;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:24px 48px}
 section>h2{font-size:1.6rem;font-weight:700;letter-spacing:-.02em;position:sticky;top:84px;align-self:start}
 section>h2 small{display:block;margin-bottom:10px}
 .body{min-width:0;display:grid;gap:32px}
-.summary{font:500 clamp(1.25rem,2.4vw,1.7rem)/1.4 var(--f-display);letter-spacing:-.01em;max-width:30em;text-wrap:pretty}
-.body p:not(.summary){max-width:62ch;color:var(--muted)}
+.summary{font:600 clamp(1.25rem,2.4vw,1.65rem)/1.42 var(--f-display);letter-spacing:-.015em;max-width:30em;text-wrap:pretty}
+.body p.plain{max-width:62ch;color:var(--muted)}
 .group{display:grid;gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.chips li{font:500 13px var(--f-mono);padding:8px 13px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+.chips.core li:nth-child(-n+3){background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 
-/* projects */
-.projects{display:grid;gap:20px}
-.project{background:var(--surface);border:1.5px solid var(--fg);border-radius:10px;padding:26px;display:grid;gap:14px;min-width:0}
-.project.lead{border-width:2px;box-shadow:6px 6px 0 var(--accent-soft)}
-.project .tag{font:500 11px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;background:var(--accent);color:var(--accent-ink);padding:5px 8px;border-radius:3px;vertical-align:middle;margin-left:10px;position:relative;top:-3px}
-.more{justify-self:start;display:inline-flex;align-items:center;gap:6px;font:500 13px var(--f-mono);color:var(--accent);text-decoration:none;border-bottom:1px solid transparent;padding:4px 0}
-.more:hover{border-bottom-color:var(--accent)}
-.project header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 16px}
-.project h3{font-size:1.5rem;font-weight:700;letter-spacing:-.015em}
-.project .when{font:500 13px var(--f-mono);color:var(--accent)}
-.project ul.pts{margin:0;padding-left:1.1em;display:grid;gap:8px;max-width:64ch}
-.project li::marker,.entry li::marker{color:var(--accent)}
-.stack{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:4px 0 0;padding:0}
-.stack li{font:500 12px var(--f-mono);padding:4px 9px;border-radius:3px;background:var(--accent-soft);color:var(--fg)}
+/* work */
+.work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:var(--surface);border:1.5px solid var(--fg);border-radius:12px;padding:22px;display:grid;gap:12px;align-content:start;min-width:0;position:relative}
+.card.wide{grid-column:1/-1}
+.card .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 12px}
+.card h3{font-size:1.35rem;font-weight:700;letter-spacing:-.015em}
+.card .kind{font:500 12px var(--f-mono);color:var(--accent)}
+.card p{color:var(--muted);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.tags li{font:500 12px var(--f-mono);padding:4px 9px;border-radius:4px;background:var(--accent-soft)}
+.live{justify-self:start;display:inline-flex;align-items:center;gap:8px;font:600 14px var(--f-body);color:var(--accent);text-decoration:none;padding:6px 0;border-bottom:1.5px solid transparent}
+.live:hover{border-bottom-color:var(--accent)}
+.card ul.pts{margin:0;padding-left:1.1em;display:grid;gap:8px;color:var(--fg);font-size:15px}
+.card ul.pts li::marker{color:var(--accent)}
+.card .tag{font:600 11px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;background:var(--accent);color:var(--accent-ink);padding:5px 8px;border-radius:4px;vertical-align:middle;margin-left:10px;position:relative;top:-3px}
+.certs{list-style:none;margin:0;padding:0;display:grid}
+.certs li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding-block:12px;border-bottom:1px solid var(--line);font-weight:600}
+.certs li:last-child{border-bottom:0}
+.certs span{font:400 13px var(--f-mono);color:var(--muted)}
+.live small{font:400 12px var(--f-mono);color:var(--muted)}
 
 /* timeline */
-.entry{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;padding:0 0 4px 32px;border-left:2px solid var(--line);margin-left:6px}
+.tl{gap:0}
+.entry{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;padding:0 0 40px 32px;border-left:2px solid var(--line);margin-left:6px}
+.entry:last-child{padding-bottom:0;border-left-color:transparent}
 .entry::before{content:"";position:absolute;left:-8px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
-.entry h3{font-size:1.4rem;font-weight:700;letter-spacing:-.01em}
+.entry h3{font-size:1.35rem;font-weight:700;letter-spacing:-.01em}
 .entry .when{font:500 13px var(--f-mono);color:var(--accent);white-space:nowrap;padding-top:6px}
-.entry .org{grid-column:1/-1;color:var(--muted);font-weight:500}
+.entry .org{grid-column:1/-1;color:var(--muted);font-weight:600}
 .entry ul{grid-column:1/-1;margin:12px 0 0;padding-left:1.1em;display:grid;gap:8px;max-width:62ch}
+.entry li::marker{color:var(--accent)}
 
 /* education */
-.edu{display:grid}
-.edu div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 24px;padding-block:18px;border-bottom:1px solid var(--line)}
-.edu div:first-child{padding-top:0}
-.edu div:last-child{border-bottom:0}
+.edu{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 24px}
 .edu b{font:700 1.15rem var(--f-display)}
 .edu span{color:var(--muted)}
 .edu time{font:500 13px var(--f-mono);color:var(--muted);grid-row:1;grid-column:2;padding-top:4px}
-.certs{list-style:none;margin:0;padding:0;display:grid;gap:0}
-.certs li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding-block:12px;border-bottom:1px solid var(--line);font-weight:500}
-.certs li:last-child{border-bottom:0}
-.certs span{font:400 13px var(--f-mono);color:var(--muted)}
 
 /* contact */
-.contact{background:var(--fg);color:var(--bg);border-radius:12px;padding:40px;display:grid;gap:18px;align-content:start}
+.contact{background:var(--fg);color:var(--bg);border-radius:14px;padding:40px;display:grid;gap:18px;align-content:start}
 .contact .label{color:var(--bg);opacity:.65}
-.body .contact p.big{color:var(--bg)}
-.contact .big{font:700 clamp(1.8rem,4.6vw,3rem)/1.05 var(--f-display);letter-spacing:-.03em;max-width:16em}
+.body .contact p.big{color:var(--bg);font:800 clamp(1.8rem,4.6vw,3rem)/1.06 var(--f-display);letter-spacing:-.03em;max-width:16em}
 .row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
-.row .val{font:400 15px var(--f-mono);color:inherit;user-select:all;overflow-wrap:anywhere}
+.row .val{font:400 15px var(--f-mono);color:inherit;overflow-wrap:anywhere}
 .row .label{min-width:72px}
 .contact .btn{background:var(--bg);color:var(--fg);border-color:var(--bg)}
 .copy{font:500 12px var(--f-mono);border:1px solid currentColor;background:transparent;color:inherit;padding:6px 10px;border-radius:4px;cursor:pointer;opacity:.85}
 .copy:hover{opacity:1}
 
-footer a{color:inherit;text-decoration:none}footer a:hover{color:var(--accent)}
 footer{padding-block:32px 40px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font:400 13px var(--f-mono);color:var(--muted)}
+footer a{color:inherit;text-decoration:none}footer a:hover{color:var(--accent)}
 
 @media (max-width:900px){
   .pipe{grid-template-columns:repeat(2,minmax(0,1fr))}
   .geo{grid-template-columns:1fr}
 }
+@media (max-width:520px){
+  .pipe{grid-template-columns:1fr}
+}
 @media (max-width:860px){
   .hero{grid-template-columns:1fr;gap:36px;padding-block:44px 32px;align-items:start}
   section{grid-template-columns:1fr;padding-block:40px}
   section>h2{position:static}
+  .work{grid-template-columns:1fr}
   .entry{grid-template-columns:1fr;padding-left:24px}
-  .entry h3{order:1}.entry .when{padding-top:0;order:2}.entry .org{order:3}.entry ul{order:4}
-  .edu div{grid-template-columns:1fr}
+  .entry .when{padding-top:0}
+  .edu{grid-template-columns:1fr}
   .edu time{grid-row:auto;grid-column:auto;padding-top:0}
-  .project{padding:20px}
   .contact{padding:24px}
-  .glance div{grid-template-columns:92px minmax(0,1fr)}
-  .panel{padding:16px}
-}
-@media (max-width:520px){
-  .pipe{grid-template-columns:1fr}
 }
 @media (max-width:640px){
   body{font-size:15.5px}
@@ -254,33 +259,27 @@ footer{padding-block:32px 40px;border-top:1px solid var(--line);display:flex;fle
   nav ul a{display:block;white-space:nowrap;padding:8px 0 10px}
   html{scroll-padding-top:100px}
   .hero{padding-block:32px 28px}
-  .hero h1{margin-block:18px 18px}
-  .cta .btn{flex:1 1 140px;justify-content:center}
+  .cta .btn{flex:1 1 140px}
   .glance div{grid-template-columns:1fr;gap:2px;padding:12px 16px}
   .demo{padding-bottom:40px}
-  .demo-head{margin-bottom:14px}
+  .panel{padding:16px}
   .tabs button{flex-basis:50%;padding:12px 14px;font-size:12px}
-  .qrow .btn{flex:1 1 100%;justify-content:center}
+  .qrow .btn{flex:1 1 100%}
   .vec{height:44px}
-  .project{padding:18px}
-  .project h3{font-size:1.3rem}
-  .project .tag{display:inline-block;margin:8px 0 0;top:0}
-  .contact{padding:22px 18px}
-  .contact .row:first-of-type .btn{flex:1 1 100%;justify-content:center}
-  .row .label{min-width:0;flex-basis:100%;margin-bottom:-4px}
   .code{font-size:11.5px}
+  .card{padding:18px}
+  .contact{padding:22px 18px}
+  .contact .row:first-of-type .btn{flex:1 1 100%}
+  .row .label{min-width:0;flex-basis:100%;margin-bottom:-4px}
 }
 @media (prefers-reduced-motion:no-preference){
   .btn{transition:transform .15s,box-shadow .15s}
-  .project{transition:transform .2s,box-shadow .2s}
-  .project:hover{transform:translateY(-2px)}
+  .card{transition:transform .2s}
+  .card:hover{transform:translateY(-2px)}
   .status i{animation:ping 2.2s infinite}
-  @keyframes ping{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 55%,transparent)}70%,100%{box-shadow:0 0 0 9px transparent}}
+  @keyframes ping{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 55%,transparent)}70%,100%{box-shadow:0 0 0 9px transparent}}
   .js .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
   .js .reveal.in{opacity:1;transform:none}
-}
-@media (prefers-reduced-motion:reduce){
-  .stage{transition:none}
 }
 </style>
 </head>
@@ -292,8 +291,8 @@ footer{padding-block:32px 40px;border-top:1px solid var(--line);display:flex;fle
     <div class="right">
       <ul>
         <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
         <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
         <li><a href="#experience">Experience</a></li>
         <li><a href="#education">Education</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -320,7 +319,7 @@ footer{padding-block:32px 40px;border-top:1px solid var(--line);display:flex;fle
       <div><dt>Based in</dt><dd>Kohat, Pakistan (open to relocation)</dd></div>
       <div><dt>Degree</dt><dd>BS Software Engineering, KUST, 2026</dd></div>
       <div><dt>Focus</dt><dd>Python, FastAPI, RAG, scikit-learn</dd></div>
-      <div><dt>Indexed</dt><dd><b>~18,265</b> text records in FAISS</dd></div>
+      <div><dt>Indexed</dt><dd>~18,265 text records in FAISS</dd></div>
       <div><dt>Freelance</dt><dd>4+ years of international client delivery</dd></div>
     </dl>
   </header>
@@ -393,11 +392,51 @@ footer{padding-block:32px 40px;border-top:1px solid var(--line);display:flex;fle
     </div>
   </figure>
 
+
   <section id="about">
     <h2><small class="label">About</small>Summary</h2>
     <div class="body">
       <p class="summary">Software Engineering graduate with hands-on experience in Python, FastAPI backend services, retrieval-augmented generation and machine learning fundamentals.</p>
-      <p>I built an end-to-end semantic search and LLM chatbot that indexes about 18,265 text records with Sentence Transformers and FAISS, and I contributed geospatial logic and multilingual datasets to a collaborative mobile app. Before and alongside my degree I spent over four years delivering work for international freelance clients, which taught me to manage requirements, deadlines and clear written updates.</p>
+      <p class="plain">I built an end-to-end semantic search and LLM chatbot that indexes about 18,265 text records with Sentence Transformers and FAISS, and I contributed geospatial logic and multilingual datasets to a collaborative mobile app. Before and alongside my degree I spent over four years delivering work for international freelance clients, which taught me to manage requirements, deadlines and clear written updates.</p>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2><small class="label">Projects</small>What I built</h2>
+    <div class="body">
+      <div class="work">
+        <article class="card wide">
+          <div class="top"><h3>Hidayah / ZikarAI<span class="tag">Featured</span></h3><span class="kind">Final Year Project · 2026</span></div>
+          <span class="label">AI chatbot and RAG backend</span>
+          <ul class="pts">
+            <li>Developed the Python and FastAPI backend behind an AI question-answering chatbot for an Islamic mobile application.</li>
+            <li>Implemented a retrieval-augmented generation pipeline with pretrained all-MiniLM-L6-v2 embeddings and FAISS similarity search across about 18,265 indexed Quran and Hadith text records.</li>
+            <li>Connected retrieved source passages to an LLM so answers stay grounded in verified text, and coordinated API integration with the mobile frontend.</li>
+          </ul>
+          <ul class="tags"><li>Python</li><li>FastAPI</li><li>Sentence Transformers</li><li>FAISS</li><li>LLM integration</li></ul>
+          <a class="live" href="#demo" data-tab="0">Try the retrieval demo ↑</a>
+        </article>
+        <article class="card">
+          <div class="top"><h3>FindUstad</h3><span class="kind">Collaborative project</span></div>
+          <span class="label">Service marketplace · AI and data</span>
+          <ul class="pts">
+            <li>Built the AI and location-verification parts of a service marketplace app made with a teammate in React Native, Expo and Supabase.</li>
+            <li>Implemented point-in-polygon logic that checks whether a user's coordinates fall inside an active service coverage zone.</li>
+            <li>Created a noisy multiclass service classification dataset across English, Urdu and Roman Urdu, and coordinated code integration through Git branching.</li>
+          </ul>
+          <ul class="tags"><li>Python</li><li>React Native</li><li>Expo</li><li>Supabase</li><li>Git</li></ul>
+          <a class="live" href="#demo" data-tab="1">Try the zone check demo ↑</a>
+        </article>
+        <article class="card">
+          <div class="top"><h3>ML and model evaluation</h3><span class="kind">DeepLearning.AI</span></div>
+          <span class="label">Practical exercises</span>
+          <ul class="pts">
+            <li>Loaded, cleaned, explored and visualised structured datasets to prepare features and set evaluation baselines.</li>
+            <li>Built and compared supervised regression and polynomial regression models (degrees 1 through 10) in Scikit-learn across training, validation and test splits, using bias-variance analysis to diagnose overfitting and underfitting.</li>
+          </ul>
+          <ul class="tags"><li>Python</li><li>Scikit-learn</li><li>Pandas</li><li>NumPy</li></ul>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -406,68 +445,22 @@ footer{padding-block:32px 40px;border-top:1px solid var(--line);display:flex;fle
     <div class="body">
       <div class="group">
         <span class="label">AI, LLMs and machine learning</span>
-        <ul class="chips core">
-          <li>Python</li><li>RAG</li><li>FAISS</li><li>LLM Integration</li><li>Sentence Transformers</li><li>Text Embeddings</li>
-        </ul>
-        <ul class="chips"><li>Scikit-learn</li><li>Supervised Learning</li><li>Model Evaluation</li></ul>
+        <ul class="chips core"><li>Python</li><li>RAG</li><li>FAISS</li><li>LLM Integration</li><li>Sentence Transformers</li><li>Text Embeddings</li><li>Scikit-learn</li><li>Supervised Learning</li><li>Model Evaluation</li></ul>
       </div>
       <div class="group">
         <span class="label">Backend and app development</span>
-        <ul class="chips"><li>FastAPI</li><li>REST APIs</li><li>React Native</li><li>Expo</li><li>Supabase (project exposure)</li><li>Backend-to-mobile integration</li></ul>
+        <ul class="chips core"><li>FastAPI</li><li>REST APIs</li><li>React Native</li><li>Expo</li><li>Supabase (project exposure)</li><li>Backend-to-mobile integration</li></ul>
       </div>
       <div class="group">
-        <span class="label">Languages and data</span>
-        <ul class="chips"><li>SQL</li><li>JavaScript</li><li>TypeScript</li><li>Pandas</li><li>NumPy</li><li>Data cleaning</li><li>Tableau</li><li>Microsoft Excel</li></ul>
-      </div>
-      <div class="group">
-        <span class="label">Tools and collaboration</span>
-        <ul class="chips"><li>Git</li><li>GitHub branching workflows</li></ul>
-      </div>
-    </div>
-  </section>
-
-  <section id="projects">
-    <h2><small class="label">Projects</small>What I built</h2>
-    <div class="body">
-      <div class="projects">
-        <article class="project lead">
-          <header><h3>Hidayah / ZikarAI<span class="tag">Featured</span></h3><span class="when">Final Year Project · 2026</span></header>
-          <span class="label">AI chatbot and RAG backend</span>
-          <ul class="pts">
-            <li>Developed the Python and FastAPI backend behind an AI question-answering chatbot for an Islamic mobile application.</li>
-            <li>Implemented a retrieval-augmented generation pipeline with pretrained all-MiniLM-L6-v2 embeddings and FAISS similarity search across about 18,265 indexed Quran and Hadith text records.</li>
-            <li>Connected retrieved source passages to an LLM so answers stay grounded in verified text, and coordinated API integration with the mobile frontend.</li>
-          </ul>
-          <ul class="stack"><li>Python</li><li>FastAPI</li><li>Sentence Transformers</li><li>FAISS</li><li>LLM integration</li></ul>
-          <a class="more" href="#demo" data-tab="0">Try the retrieval demo ↑</a>
-        </article>
-        <article class="project">
-          <header><h3>FindUstad</h3><span class="when">Collaborative project</span></header>
-          <span class="label">Local service marketplace · AI and data contributor</span>
-          <ul class="pts">
-            <li>Built the AI and location-verification parts of a service marketplace app made with a teammate in React Native, Expo and Supabase.</li>
-            <li>Implemented point-in-polygon logic that checks in code whether a user's coordinates fall inside an active service coverage zone.</li>
-            <li>Created a noisy multiclass service classification dataset across English, Urdu and Roman Urdu, and coordinated code integration through Git branching.</li>
-          </ul>
-          <ul class="stack"><li>Python</li><li>React Native</li><li>Expo</li><li>Supabase</li><li>Git and GitHub</li></ul>
-          <a class="more" href="#demo" data-tab="1">Try the zone check demo ↑</a>
-        </article>
-        <article class="project">
-          <header><h3>Machine learning and model evaluation</h3><span class="when">DeepLearning.AI coursework</span></header>
-          <span class="label">Practical exercises</span>
-          <ul class="pts">
-            <li>Loaded, cleaned, explored and visualised structured datasets to prepare features and set evaluation baselines.</li>
-            <li>Built and compared supervised regression and polynomial regression models (degrees 1 through 10) in Scikit-learn across training, validation and test splits, using bias-variance analysis to diagnose overfitting and underfitting.</li>
-          </ul>
-          <ul class="stack"><li>Python</li><li>Scikit-learn</li><li>Pandas</li><li>NumPy</li></ul>
-        </article>
+        <span class="label">Languages, data and tools</span>
+        <ul class="chips"><li>SQL</li><li>JavaScript</li><li>TypeScript</li><li>Pandas</li><li>NumPy</li><li>Data cleaning</li><li>Tableau</li><li>Microsoft Excel</li><li>Git</li><li>GitHub branching workflows</li></ul>
       </div>
     </div>
   </section>
 
   <section id="experience">
     <h2><small class="label">Experience</small>Where I've worked</h2>
-    <div class="body">
+    <div class="body tl">
       <article class="entry">
         <h3>Freelance Video Editor and Colorist</h3>
         <span class="when">2021 – Present</span>
@@ -483,9 +476,7 @@ footer{padding-block:32px 40px;border-top:1px solid var(--line);display:flex;fle
   <section id="education">
     <h2><small class="label">Education</small>Studies</h2>
     <div class="body">
-      <div class="edu">
-        <div><b>BS Software Engineering</b><span>Kohat University of Science and Technology (KUST), Pakistan</span><time>2022 – 2026</time></div>
-      </div>
+      <div class="edu"><b>BS Software Engineering</b><span>Kohat University of Science and Technology (KUST), Pakistan</span><time>2022 – 2026</time></div>
       <div class="group">
         <span class="label">Certifications</span>
         <ul class="certs">
@@ -525,17 +516,18 @@ footer{padding-block:32px 40px;border-top:1px solid var(--line);display:flex;fle
 
 <script>
 document.documentElement.classList.add('js');
+
 /* copy buttons */
 document.querySelectorAll('.copy').forEach(function(b){
   b.addEventListener('click',function(){
     var el=document.getElementById(b.dataset.copy);
-    function sel(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected';}
+    function sel(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected'}
     function ok(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1600)}
     try{navigator.clipboard.writeText(el.textContent.trim()).then(ok,sel)}catch(e){sel()}
   });
 });
 
-/* theme + nav highlight */
+/* theme, nav highlight, reveal */
 (function(){
   var root=document.documentElement,btn=document.getElementById('theme');
   function isDark(){var t=root.getAttribute('data-theme');return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches}
@@ -685,6 +677,8 @@ document.querySelectorAll('.copy').forEach(function(b){
   document.getElementById('goout').addEventListener('click',function(){px=560;py=300;update()});
   update();
 })();
+
 </script>
 
-</body></html>
+</body>
+</html>
